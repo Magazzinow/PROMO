@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rimborsi di Marzia</title>
+<meta name="theme-color" content="#ff4f00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff1f7,#1f1421);--card:light-dark(#fff,#2b1d2f);--ink:light-dark(#3b1f3f,#fbe8f2);--mute:light-dark(#8a6a8c,#c3a8c6);--line:light-dark(#f5d3e4,#46304b);--acc:#f0418c;--acc2:light-dark(#8b5cf6,#b79bff);--soft:light-dark(#ffe0ee,#3a2140);--lil:light-dark(#efe7ff,#2f2547);--warn:light-dark(#d97706,#fbbf24);--ok:light-dark(#0f9f7a,#4fd1a8);--bad:light-dark(#dc2626,#ff7a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1440px;margin:0 auto;padding:24px 24px 96px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:700}
+h1,h2,.hi,.kpi b{font-family:Fredoka,Nunito,sans-serif}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.hero svg{display:none}h1{font-size:34px}.kpi{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--soft);border-radius:28px;padding:22px 26px;margin-bottom:18px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--lil);right:-60px;top:-120px}
+.hero>*{position:relative}
+.hi{margin:0;font-size:20px;font-weight:600;color:var(--acc)}
+h1{font-size:44px;line-height:1.05;margin:2px 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0;font-size:14px}
+.hero svg{width:min(260px,38%);height:auto;flex:none}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi div{background:var(--card);border-radius:22px;padding:16px 18px;border:2px solid var(--line)}
+.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi div:nth-child(1){background:var(--acc);border-color:var(--acc);color:#fff}
+.kpi div:nth-child(1) span{color:#ffe3ef}
+.kpi div:nth-child(2) b{color:var(--ok)}
+.kpi div:nth-child(3) b{color:var(--acc2)}
+.kpi span{font-size:14px;color:var(--mute);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab[aria-pressed=true]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+#q{flex:1 1 180px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 12px}
+</style>
+<header class="hero">
+<div><p class="hi">Ciao Marzia!</p><h1>I tuoi rimborsi</h1><p class="sub" id="stato">Caricamento…</p></div>
+<svg viewBox="0 0 260 170" aria-hidden="true">
+<circle cx="40" cy="38" r="5" fill="#ffd54f"/><path d="M222 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd54f"/><path d="M30 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#8b5cf6"/>
+<g transform="translate(-22 0) rotate(-12 95 75)"><rect x="40" y="48" width="110" height="56" rx="10" fill="#8b5cf6"/><circle cx="40" cy="76" r="9" fill="var(--soft)"/><circle cx="150" cy="76" r="9" fill="var(--soft)"/><path d="M112 54v44" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/><text x="76" y="86" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">%</text><text x="128" y="83" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">OFF</text></g>
+<path d="M140 70h80l-8 88h-64z" fill="#f0418c"/><path d="M160 72c0-30 40-30 40 0" fill="none" stroke="#c2185b" stroke-width="7" stroke-linecap="round"/>
+<path d="M180 118c-8-10-22-4-15 8l15 14 15-14c7-12-7-18-15-8z" fill="#fff"/>
+<circle cx="92" cy="140" r="17" fill="#ffd54f"/><circle cx="92" cy="140" r="12" fill="none" stroke="#f9a825" stroke-width="2"/><text x="92" y="146" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#b26a00" text-anchor="middle">€</text>
+<circle cx="120" cy="152" r="12" fill="#ffd54f"/><text x="120" y="157" font-family="Fredoka,sans-serif" font-size="12" font-weight="700" fill="#b26a00" text-anchor="middle">€</text>
+</svg>
+</header>
+<section class="kpi">
+<div><b id="kDa">–</b><span id="kDaN">da riscuotere</span></div>
+<div><b id="kRi">–</b><span>già riscosso</span></div>
+<div><b id="kSp">–</b><span>speso in totale</span></div>
+</section>
+<div class="bar">
+<button class="tab" data-v="da" aria-pressed="true">Da riscuotere</button>
+<button class="tab" data-v="tutte" aria-pressed="false">Tutte</button>
+<input id="q" type="search" placeholder="Cerca prodotto, promozione, intestatario o seriale">
+<button id="bkOut" title="Salva una copia di tutti i dati e degli scontrini">Backup</button>
+<label class="btn" title="Carica un file di backup">Ripristina<input class="vh" type="file" accept="application/json,.json" id="bkIn"></label>
+</div>
+
+<style>
+.wrap{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow-x:auto;box-shadow:0 10px 30px light-dark(#f0418c1a,#0004)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:1420px}
+th{position:sticky;top:0;background:var(--lil);text-align:left;font-weight:800;color:var(--acc2);font-size:13px;padding:12px 10px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:light-dark(#fff5fa,#33223a)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+.n{font-weight:700;color:var(--mute);white-space:nowrap}
+tr.gr td{background:light-dark(#f6f1ff,#2c2440)}
+tr.gr td:first-child{box-shadow:inset 5px 0 0 var(--acc2)}
+tr.g1 td{border-bottom:2px dashed light-dark(#d9c8ff,#4c3b70)}
+.dop{font-size:11px;font-weight:800;color:#fff;background:var(--acc2);border-radius:99px;padding:0 5px;margin-left:6px}
+.same{color:var(--mute);font-weight:400}
+.ser{color:var(--mute);font-variant-numeric:tabular-nums}
+.sec{border-color:var(--acc)}
+a.sc{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--acc2);text-decoration:none;background:var(--lil);border-radius:99px;padding:5px 11px}
+a.sc:hover{background:var(--acc2);color:#fff}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;font-weight:700;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{height:64px;border-radius:6px;border:1px solid var(--line)}
+.prod{font-weight:700}
+.ex{font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:0 5px;margin-left:6px;font-weight:400}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--soft);color:var(--acc)}
+.due{font-weight:700}
+.due.late{color:var(--bad)}.due.soon{color:var(--warn)}.due.paid{color:var(--ok)}
+.acts{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+.acts button{min-height:36px;font-size:13px;padding:0 12px}
+.pay{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:48px 12px;font-weight:600}
+.foot{font-size:13px;color:var(--mute);margin:10px 2px}
+.add{position:fixed;right:24px;bottom:24px;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:0 26px;min-height:56px;border-radius:99px;box-shadow:0 8px 24px #f0418c66}
+.add:hover{transform:translateY(-2px)}
+</style>
+<div class="wrap"><table><thead><tr><th>N.</th><th>Prodotto</th><th>Intestatario · n. scontrino</th><th>Scontrino</th><th>Data acquisto</th><th class="num">Importo</th><th>Promozione</th><th>Contatto</th><th>Rimborso</th><th>Conteggio giorni</th><th>Convalida</th><th class="num">Giorni</th><th>Stato / scadenza</th><th>Riscossione</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="foot" id="foot"></p>
+<button class="add" id="add">+ Nuova pratica</button>
+
+<style>
+dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100% - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#3b1f3f99}
+form{padding:22px;display:grid;gap:12px}
+form h2{margin:0;font-size:26px;color:var(--acc)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+form input,form select{min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 10px;width:100%}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:2px solid var(--line);border-radius:18px;padding:10px 12px;display:grid;gap:10px;margin:0}
+legend{font-size:14px;font-weight:800;color:var(--acc2);padding:0 6px}
+.hint{font-size:13px;color:var(--mute);margin:0}
+label.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc);cursor:pointer;margin:0}
+.cv{display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.del{color:var(--bad);margin-right:auto}
+.save{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+</style>
+<dialog id="dlg">
+<form id="f">
+<h2 id="fT">Nuova pratica</h2>
+<label>Prodotto<input name="prodotto" required></label>
+<div class="two">
+<label>Data acquisto<input name="acquisto" type="date" required></label>
+<label>Importo (€)<input name="importo" type="number" step="0.01" min="0" inputmode="decimal"></label>
+</div>
+<label>Promozione<input name="promo" placeholder="Nome della promozione"></label>
+<label>Contatto<input name="contatto" placeholder="Numero, mail, sito…"></label>
+<div class="two">
+<label>Intestatario scontrino<select name="intest"><option>Marzia</option><option>Gustavo</option></select></label>
+<label>N. seriale scontrino<input name="seriale" placeholder="es. 0045-2231"></label>
+</div>
+<label class="chk" id="lDop"><input type="checkbox" name="doppia" id="doppia"> Promozione doppia: stesso prodotto, secondo scontrino</label>
+<fieldset class="sec" id="sec" hidden>
+<legend>Secondo scontrino</legend>
+<div class="two">
+<label>Intestatario<select name="intest2"><option>Marzia</option><option>Gustavo</option></select></label>
+<label>N. seriale scontrino<input name="seriale2"></label>
+</div>
+<div class="two">
+<label>Data acquisto<input name="acquisto2" type="date"></label>
+<label>Importo (€)<input name="importo2" type="number" step="0.01" min="0" inputmode="decimal"></label>
+</div>
+<p class="hint">Prodotto, promozione e tempi sono gli stessi del primo. Le due righe restano collegate e ognuna si riscuote per conto suo.</p>
+</fieldset>
+<label>Rimborso con<select name="tipo"><option>Bonifico</option><option>Gift card</option></select></label>
+<fieldset>
+<legend>Convalida e tempi</legend>
+<label>Da quando partono i giorni<select name="attesa" id="attesa">
+<option value="nessuna">Nessuna attesa: rimborsano dopo il controllo dati</option>
+<option value="convalida">Dalla data della convalida</option>
+<option value="acquisto">Dalla data di acquisto / richiesta</option>
+</select></label>
+<label class="chk"><input type="checkbox" name="convalidato"> Convalidata</label>
+<div class="two" id="tempi">
+<label id="lConv">Data convalida<input name="convalida" type="date"></label>
+<label>Giorni previsti<input name="giorni" type="number" min="0" inputmode="numeric" placeholder="es. 150"></label>
+</div>
+<p class="hint" id="scad"></p>
+</fieldset>
+<fieldset>
+<legend>Scontrino</legend>
+<div class="row" style="justify-content:flex-start">
+<label class="btn">Scatta foto<input class="vh" type="file" accept="image/*" capture="environment" id="fCam"></label>
+<button type="button" id="camBtn">Webcam</button>
+<label class="btn">Carica foto o PDF<input class="vh" type="file" accept="image/*,application/pdf" multiple id="fFile"></label>
+<button type="button" id="scClr" hidden>Togli</button>
+</div>
+<div class="thumbs" id="thumbs"></div>
+<p class="hint" id="scInfo">Nessuno scontrino allegato.</p>
+</fieldset>
+<label>Data riscossione<input name="riscosso" type="date"></label>
+<p class="hint">Lascia vuota la data di riscossione finché il rimborso non arriva: la pratica resta in «Da riscuotere».</p>
+<div class="row">
+<button type="button" class="del" id="del">Elimina</button>
+<button type="button" id="annulla">Annulla</button>
+<button type="submit" class="save">Salva</button>
+</div>
+</form>
+</dialog>
+<dialog id="cam"><form method="dialog" style="gap:12px">
+<h2 style="margin:0;font-size:20px">Metti lo scontrino davanti alla camera</h2>
+<video id="vid" autoplay playsinline muted style="width:100%;border-radius:10px;background:#000;max-height:60vh"></video>
+<p class="hint" id="camInfo">Tieni lo scontrino dritto e ben illuminato.</p>
+<div class="row"><button type="button" class="pay" id="snap">Scatta</button><button value="ok" class="save">Fatto</button></div>
+</form></dialog>
+<dialog id="conf"><form method="dialog" style="gap:16px"><p style="margin:0">Eliminare questa pratica? Non si può annullare.</p><div class="row"><button value="no">Annulla</button><button value="si" class="pay">Elimina</button></div></form></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n||0);
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('it-IT'):''};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+let items=[],view='da',editId=null;
+
+const isConv=p=>p.convalidato??!!p.convalida;
+function scadenza(p){
+  if(p.attesa==='nessuna'||!p.giorni)return null;
+  const start=pd(p.attesa==='convalida'?p.convalida:p.acquisto);
+  if(!start)return null;
+  const d=new Date(start);d.setDate(d.getDate()+Number(p.giorni));return d;
+}
+function dueLine(p){
+  if(p.riscosso)return['paid','Riscosso il '+fd(p.riscosso)];
+  if(p.attesa==='nessuna')return['','Nessuna attesa: in verifica dati'];
+  if(p.attesa==='convalida'&&(!isConv(p)||!p.convalida))return['soon','In attesa della convalida'+(p.giorni?` (poi ${p.giorni} giorni)`:'')];
+  const s=scadenza(p);
+  if(!s)return['','Giorni non indicati'];
+  const left=Math.round((s-today())/864e5);
+  if(left<0)return['late',`Scaduto il ${s.toLocaleDateString('it-IT')} (${-left} gg fa)`];
+  return[left<=14?'soon':'',`Scadenza ${s.toLocaleDateString('it-IT')} · mancano ${left} gg`];
+}
+function render(){
+  const da=items.filter(p=>!p.riscosso),ri=items.filter(p=>p.riscosso);
+  $('#kDa').textContent=eur(da.reduce((a,p)=>a+(+p.importo||0),0));
+  $('#kDaN').textContent=`da riscuotere · ${da.length} pratiche`;
+  $('#kRi').textContent=eur(ri.reduce((a,p)=>a+(+p.importo||0),0));
+  $('#kSp').textContent=eur(items.reduce((a,p)=>a+(+p.importo||0),0));
+  const q=$('#q').value.trim().toLowerCase();
+  const gk=p=>p.gruppo||p.id,gs={},gd={};
+  for(const p of items){const k=gk(p);gs[k]=(gs[k]||0)+1;const d=p.acquisto||'9';if(!gd[k]||d<gd[k].d||(d===gd[k].d&&(p.creato||0)<gd[k].c))gd[k]={d,c:p.creato||0,c0:Math.min(gd[k]?.c0??Infinity,p.creato||0)};else gd[k].c0=Math.min(gd[k].c0,p.creato||0)}
+  let list=(view==='da'?da:items).slice().sort((a,b)=>{const A=gd[gk(a)],B=gd[gk(b)];return A.d.localeCompare(B.d)||A.c-B.c||gk(a).localeCompare(gk(b))||(a.parte||1)-(b.parte||1)});
+  if(q)list=list.filter(p=>[p.prodotto,p.promo,p.contatto,p.intest,p.seriale].join(' ').toLowerCase().includes(q));
+  if(view==='tutte')list.sort((a,b)=>gd[gk(b)].c0-gd[gk(a)].c0||gk(a).localeCompare(gk(b))||(a.parte||1)-(b.parte||1));
+  const num={};let k=0;
+  if(view==='tutte'){Object.keys(gd).sort((x,y)=>gd[x].c0-gd[y].c0||x.localeCompare(y)).forEach(g=>num[g]=++k)}
+  else for(const p of list){const g=gk(p);if(!(g in num))num[g]=++k}
+  const nEx=items.filter(p=>p.esempio).length;
+  $('#foot').innerHTML=(view==='tutte'?'Ordine: dall\'ultima inserita alla prima. ':'Ordine: dalla più vecchia per data di acquisto alla più recente. ')+(nEx?`${nEx} righe sono esempi fittizi (marcate «esempio»). <button id="clrEx">Rimuovi esempi</button>`:'');
+  if(!list.length){$('#list').innerHTML=`<tr><td colspan="15" class="empty">${items.length?(view==='da'?'Niente da riscuotere.':'Nessun risultato.'):'Nessuna pratica ancora. Clicca «+ Nuova pratica» per iniziare.'}</td></tr>`;return}
+  const AT={nessuna:'Nessuna attesa',convalida:'Da convalida',acquisto:'Da acquisto'};
+  $('#list').innerHTML=list.map((p,i)=>{const[c,t]=dueLine(p);const g=gk(p),dbl=gs[g]>1,first=dbl&&gk(list[i-1]||{})!==g,nextSame=dbl&&list[i+1]&&gk(list[i+1])===g;
+const L='abcdefgh'[(p.parte||1)-1]||'';
+return`<tr class="${dbl?'gr':''} ${nextSame?'g1':''}">
+<td class="n">${num[g]}${dbl?L:''}</td>
+<td class="prod">${dbl&&!first?`<span class="same">↳ stesso prodotto</span>`:esc(p.prodotto)}${dbl&&first?'<span class="dop">DOPPIA</span>':''}${p.esempio?'<span class="ex">esempio</span>':''}</td>
+<td>${esc(p.intest)||'–'}${p.seriale?` <span class="ser">· #${esc(p.seriale)}</span>`:''}</td>
+<td>${p.scontrino?`<a class="sc" href="#" data-sc="${esc(p.scontrino)}" data-nm="${esc(p.prodotto)}">PDF scontrino</a>`:'<span class="ser">–</span>'}</td>
+<td class="d">${fd(p.acquisto)}</td>
+<td class="num">${eur(+p.importo)}</td>
+<td>${esc(p.promo)}</td>
+<td>${esc(p.contatto)}</td>
+<td><span class="pill">${esc(p.tipo)}</span></td>
+<td>${AT[p.attesa]||''}</td>
+<td><label class="cv"><input type="checkbox" data-cv="${esc(p.id)}" ${isConv(p)?'checked':''} aria-label="Convalidata">${isConv(p)?(fd(p.convalida)||'sì'):'no'}</label></td>
+<td class="num">${p.attesa!=='nessuna'&&p.giorni?esc(p.giorni):'–'}</td>
+<td class="due ${c}">${esc(t)}</td>
+<td class="d">${fd(p.riscosso)||'–'}</td>
+<td><div class="acts">${p.riscosso?'':`<button class="pay" data-pay="${esc(p.id)}">Riscosso oggi</button>`}<button data-ed="${esc(p.id)}">Modifica</button></div></td></tr>`}).join('');
+}
+
+let idb=null;
+function openDB(){return new Promise((ok,ko)=>{const r=indexedDB.open('rimborsi-promozioni',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('pratiche',{keyPath:'id'});d.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+function tx(store,mode,fn){return new Promise((ok,ko)=>{const t=idb.transaction(store,mode),st=t.objectStore(store);const r=fn(st);t.oncomplete=()=>ok(r?.result);t.onerror=()=>ko(t.error)})}
+async function put(p){
+  const i=items.findIndex(x=>x.id===p.id);if(i<0)items.push(p);else items[i]=p;render();
+  try{await tx('pratiche','readwrite',st=>st.put(p))}catch{$('#stato').textContent='Errore nel salvataggio: riprova.'}
+}
+async function dropFile(fid){if(fid&&!items.some(x=>x.scontrino===fid))try{await tx('files','readwrite',st=>st.delete(fid))}catch{}}
+async function remove(id){
+  const p=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);render();
+  try{await tx('pratiche','readwrite',st=>st.delete(id))}catch{}
+  if(p?.scontrino)dropFile(p.scontrino);
+}
+const getFile=fid=>tx('files','readonly',st=>st.get(fid));
+const nome=n=>'scontrino-'+(n||'prodotto').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'.pdf';
+document.addEventListener('click',async e=>{
+  const o=e.target.closest('[data-sc]'),d=e.target.closest('[data-dl]');if(!o&&!d)return;e.preventDefault();
+  if(o){const w=window.open('','_blank');const b=await getFile(o.dataset.sc);if(!b){w?.close();alert('Scontrino non trovato.');return}const u=URL.createObjectURL(b);if(w)w.location.href=u;else location.href=u}
+  else{const b=await getFile(d.dataset.dl);if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome(d.dataset.nm);document.body.append(a);a.click();a.remove()}
+});
+// backup
+const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+$('#bkOut').onclick=async()=>{
+  const files={};for(const p of items)if(p.scontrino&&!files[p.scontrino]){const b=await getFile(p.scontrino);if(b)files[p.scontrino]=await b64(b)}
+  const data=JSON.stringify({app:'rimborsi-promozioni',versione:1,salvato:new Date().toISOString(),pratiche:items,files});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=`rimborsi-backup-${iso(today())}.json`;document.body.append(a);a.click();a.remove();
+  try{localStorage.setItem('rimborsi-ultimo-backup',iso(today()))}catch{}stato();
+};
+$('#bkIn').addEventListener('change',async e=>{
+  const fl=e.target.files[0];e.target.value='';if(!fl)return;
+  try{
+    const d=JSON.parse(await fl.text());if(d.app!=='rimborsi-promozioni')throw 0;
+    for(const[id,url]of Object.entries(d.files||{})){const b=await(await fetch(url)).blob();await tx('files','readwrite',st=>st.put(new Blob([b],{type:'application/pdf'}),id))}
+    for(const p of d.pratiche||[])await put(p);
+    $('#stato').textContent=`Ripristinate ${(d.pratiche||[]).length} pratiche dal backup.`;
+  }catch{$('#stato').textContent='File di backup non valido.'}
+});
+function stato(){let u='';try{u=localStorage.getItem('rimborsi-ultimo-backup')||''}catch{}
+  $('#stato').textContent='Dati salvati su questo computer · '+(u?'ultimo backup il '+fd(u):'nessun backup ancora: premi «Backup» ogni tanto');}
+const f=$('#f'),dlg=$('#dlg');
+function syncForm(){
+  $('#sec').hidden=!f.doppia.checked;
+  if(f.doppia.checked){if(!f.acquisto2.value)f.acquisto2.value=f.acquisto.value;if(!f.importo2.value)f.importo2.value=f.importo.value}
+  const a=f.attesa.value;$('#tempi').style.display=a==='nessuna'?'none':'';$('#lConv').style.display=a==='convalida'?'':'none';
+  const p={attesa:a,giorni:f.giorni.value,convalida:f.convalida.value,acquisto:f.acquisto.value};
+  const s=scadenza(p);$('#scad').textContent=s?'Scadenza calcolata: '+s.toLocaleDateString('it-IT'):(a==='nessuna'?'':'Inserisci data e giorni per calcolare la scadenza.');
+}
+function open(p){
+  editId=p?.id||null;f.reset();$('#fT').textContent=p?'Modifica pratica':'Nuova pratica';$('#del').style.display=p?'':'none';
+  const v=p||{acquisto:iso(today()),tipo:'Bonifico',attesa:'nessuna',intest:'Marzia'};
+  for(const k of['prodotto','acquisto','importo','promo','contatto','tipo','attesa','convalida','giorni','riscosso','intest','seriale'])f[k].value=v[k]??'';
+  if(!f.intest.value)f.intest.value='Marzia';
+  f.intest2.value=f.intest.value==='Marzia'?'Gustavo':'Marzia';
+  f.convalidato.checked=p?isConv(p):false;
+  $('#lDop').hidden=!!p?.gruppo;$('#sec').hidden=true;
+  pend=[];keepSc=p?.scontrino||'';showSc();
+  syncForm();dlg.showModal();
+}
+f.addEventListener('input',syncForm);
+f.intest.addEventListener('change',()=>{f.intest2.value=f.intest.value==='Marzia'?'Gustavo':'Marzia'});
+let pend=[],keepSc='',busy=false;
+function showSc(){
+  const th=$('#thumbs');th.innerHTML='';
+  for(const fl of pend){if(fl.type.startsWith('image/')){const im=document.createElement('img');im.src=URL.createObjectURL(fl);im.alt='';th.append(im)}}
+  const info=$('#scInfo');info.textContent='';
+  if(pend.length){info.textContent=pend.some(x=>x.type==='application/pdf')?'PDF pronto: verrà allegato al salvataggio.':`${pend.length} ${pend.length>1?'foto pronte: verranno unite in un unico PDF':'foto pronta: diventerà un PDF'} al salvataggio.`}
+  else if(keepSc){info.append('Scontrino allegato. ');const a=document.createElement('a');a.href='#';a.dataset.sc=keepSc;a.dataset.nm=f.prodotto.value;a.textContent='Apri PDF';const d=document.createElement('a');d.href='#';d.dataset.dl=keepSc;d.dataset.nm=f.prodotto.value;d.textContent='Scarica';info.append(a,' · ',d,' · Scatta o carica di nuovo per sostituirlo.')}
+  else info.textContent='Nessuno scontrino allegato.';
+  $('#scClr').hidden=!(pend.length||keepSc);
+}
+function addFiles(list){
+  for(const fl of list){if(fl.type==='application/pdf')pend=[fl];else if(fl.type.startsWith('image/')){pend=pend.filter(x=>x.type!=='application/pdf');pend.push(fl)}}
+  showSc();
+}
+$('#fCam').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('#fFile').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('#scClr').onclick=()=>{pend=[];keepSc='';showSc()};
+async function toCanvas(fl){
+  let bmp;try{bmp=await createImageBitmap(fl,{imageOrientation:'from-image'})}catch{bmp=await createImageBitmap(fl)}
+  const k=Math.min(1,1800/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  return c;
+}
+async function makePdf(files){
+  const pdf=files.find(x=>x.type==='application/pdf');if(pdf)return pdf;
+  const ims=[];
+  for(const fl of files){const c=await toCanvas(fl);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));ims.push({b:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height})}
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{offs[n]=len;add(n+' 0 obj\n');body();add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  const N=ims.length,kids=ims.map((_,i)=>(3+i*3)+' 0 R');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>add(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${N} >>`));
+  ims.forEach((im,i)=>{
+    const pg=3+i*3,W=595.28,H=841.89,m=28,r=Math.min((W-2*m)/im.w,(H-2*m)/im.h),w=im.w*r,h=im.h*r,x=(W-w)/2,y=H-m-h;
+    obj(pg,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${pg+1} 0 R >> >> /Contents ${pg+2} 0 R >>`));
+    obj(pg+1,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.b.length} >>\nstream\n`);add(im.b);add('\nendstream')});
+    const st=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im${i} Do Q`;
+    obj(pg+2,()=>add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`));
+  });
+  const tot=3+N*3,xr=len;
+  add(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+  for(let n=1;n<tot;n++)add(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  add(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+// webcam
+let stream=null,shots=0;
+$('#camBtn').onclick=async()=>{
+  shots=0;$('#camInfo').textContent='Tieni lo scontrino dritto e ben illuminato.';
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})}
+  catch{$('#scInfo').textContent='Webcam non disponibile: controlla il permesso della fotocamera nel browser, oppure carica una foto.';return}
+  $('#vid').srcObject=stream;$('#cam').showModal();
+};
+$('#snap').onclick=()=>{
+  const v=$('#vid');if(!v.videoWidth)return;
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>{addFiles([new File([b],'foto.jpg',{type:'image/jpeg'})]);shots++;$('#camInfo').textContent=`${shots} ${shots>1?'foto scattate':'foto scattata'}. Puoi scattarne altre (es. retro) o premere Fatto.`},'image/jpeg',0.9);
+};
+$('#cam').addEventListener('close',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('#vid').srcObject=null});
+f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+  const old=items.find(x=>x.id===editId);
+  const p={id:editId||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),creato:old?.creato||Date.now()};
+  for(const k of['prodotto','acquisto','importo','promo','contatto','tipo','attesa','convalida','giorni','riscosso','intest','seriale'])p[k]=f[k].value.trim();
+  if(old?.esempio)p.esempio=true;
+  if(old?.gruppo){p.gruppo=old.gruppo;p.parte=old.parte}
+  p.convalidato=f.convalidato.checked;
+  if(p.convalidato&&p.attesa==='convalida'&&!p.convalida)p.convalida=iso(today());
+  p.importo=p.importo===''?0:Number(p.importo);
+  let p2=null;
+  if(f.doppia.checked&&!p.gruppo){
+    p.gruppo='g'+p.id;p.parte=1;
+    p2={...p,id:p.id+'b',parte:2,creato:p.creato+1,intest:f.intest2.value.trim(),seriale:f.seriale2.value.trim(),acquisto:f.acquisto2.value||p.acquisto,importo:f.importo2.value===''?p.importo:Number(f.importo2.value),riscosso:'',esempio:false};
+    delete p2.esempio;
+  }else if(p.gruppo){
+    // shared fields stay aligned across the pair
+    for(const o of items.filter(x=>x.gruppo===p.gruppo&&x.id!==p.id))put({...o,prodotto:p.prodotto,promo:p.promo,contatto:p.contatto,tipo:p.tipo,attesa:p.attesa,giorni:p.giorni});
+  }
+  if(p2)p2.scontrino='';
+  p.scontrino=keepSc;
+  if(pend.length){
+    const sv=f.querySelector('.save');busy=true;sv.disabled=true;sv.textContent='Creo il PDF…';
+    try{
+      const blob=await makePdf(pend);
+      const fid='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await tx('files','readwrite',st=>st.put(new Blob([blob],{type:'application/pdf'}),fid));
+      p.scontrino=fid;
+    }catch(err){
+      $('#scInfo').textContent='Allegato non riuscito: riprova.';
+      busy=false;sv.disabled=false;sv.textContent='Salva';return;
+    }
+    busy=false;sv.disabled=false;sv.textContent='Salva';
+  }
+  if(old?.scontrino&&old.scontrino!==p.scontrino)dropFile(old.scontrino);
+  dlg.close();put(p);if(p2)put(p2);
+});
+$('#annulla').onclick=()=>dlg.close();
+$('#del').onclick=()=>{const c=$('#conf');c.returnValue='';c.showModal();c.onclose=()=>{if(c.returnValue==='si'){dlg.close();remove(editId)}}};
+$('#add').onclick=()=>open();
+$('#list').addEventListener('change',e=>{
+  const id=e.target.dataset?.cv;if(!id)return;
+  const p=items.find(x=>x.id===id);if(!p)return;
+  const on=e.target.checked,n={...p,convalidato:on};
+  if(on&&!n.convalida)n.convalida=iso(today());
+  put(n);
+});
+$('#list').addEventListener('click',e=>{
+  const pay=e.target.closest('[data-pay]'),ed=e.target.closest('[data-ed]');
+  if(pay){const p=items.find(x=>x.id===pay.dataset.pay);if(p)put({...p,riscosso:iso(today())})}
+  if(ed)open(items.find(x=>x.id===ed.dataset.ed));
+});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#q').addEventListener('input',render);
+$('#foot').addEventListener('click',e=>{if(e.target.id==='clrEx')items.filter(p=>p.esempio).forEach(p=>remove(p.id))});
+
+render();
+(async()=>{
+  try{idb=await openDB();items=await tx('pratiche','readonly',st=>st.getAll())||[];stato()}
+  catch{$('#stato').textContent='Il browser non permette di salvare i dati: non usare la navigazione in incognito.'}
+  render();
+  try{navigator.storage?.persist?.()}catch{}
+  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>

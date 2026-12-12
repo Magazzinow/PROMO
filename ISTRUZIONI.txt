@@ -1,0 +1,71 @@
+RIMBORSI DI MARZIA - ISTRUZIONI PER METTERE L'APP SUL PC
+=======================================================
+
+COSA C'È NELLA CARTELLA
+- index.html            l'app vera e propria
+- manifest.webmanifest  nome e icona dell'app
+- sw.js                 fa funzionare l'app anche senza internet
+- icon-192.png, icon-512.png   le icone
+- ISTRUZIONI.txt        questo file (non serve caricarlo su GitHub)
+
+
+1) SCARICARE LA CARTELLA SUL PC
+- Sul PC apri il browser (Chrome o Edge) e vai su claude.ai.
+- Accedi con lo stesso account e apri questa stessa chat.
+- Clicca sul file "rimborsi-app.zip" e scaricalo (finisce in "Download").
+- Vai in "Download", clic destro sul file zip > "Estrai tutto..." > "Estrai".
+  Ora hai una cartella "rimborsi-app" con dentro i file elencati sopra.
+
+
+2) CREARE L'ACCOUNT E LO SPAZIO SU GITHUB (solo la prima volta)
+- Vai su https://github.com e crea un account gratuito (Sign up).
+- In alto a destra clicca "+" > "New repository".
+- Repository name: rimborsi
+- Lascia "Public" (con il piano gratuito il sito funziona solo così:
+  è pubblico il programma, NON i dati di Marzia, che restano solo sul suo PC).
+- Clicca "Create repository".
+
+
+3) CARICARE I FILE
+- Nella pagina del repository clicca il link "uploading an existing file".
+- Apri la cartella "rimborsi-app", seleziona TUTTI i file al suo interno
+  (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png)
+  e trascinali nella pagina. Attenzione: i file, non la cartella.
+- In fondo clicca "Commit changes".
+
+
+4) ACCENDERE IL SITO
+- Nel repository clicca "Settings" (in alto) > nel menu a sinistra "Pages".
+- Alla voce "Branch" scegli "main", cartella "/ (root)", poi "Save".
+- Aspetta 1-2 minuti e ricarica la pagina: in alto comparirà l'indirizzo,
+  tipo:  https://TUONOME.github.io/rimborsi/
+
+
+5) INSTALLARE L'APP SUL PC DI MARZIA
+- Apri quell'indirizzo con Chrome o Edge.
+- Nella barra dell'indirizzo, a destra, c'è un'icona "Installa app"
+  (uno schermo con una freccia). Cliccala e conferma.
+  In Edge: menu "..." > "App" > "Installa questo sito come app".
+- Ora "Rimborsi" ha la sua icona sul desktop e nel menu Start,
+  e si apre come un programma, anche senza internet.
+- La prima volta che si usa "Webcam" il browser chiede il permesso:
+  cliccare "Consenti".
+
+
+6) IMPORTANTE: I DATI E IL BACKUP
+- Pratiche e scontrini PDF restano salvati SOLO in quel PC, dentro il browser.
+- Non usare la navigazione in incognito e non cancellare
+  "cookie e dati dei siti" del browser, altrimenti si perdono.
+- Ogni tanto (es. una volta a settimana) premere "Backup":
+  scarica un file "rimborsi-backup-DATA.json" con tutto, scontrini compresi.
+  Conservalo su una chiavetta, Google Drive o mandalo per mail.
+- Con "Ripristina" si ricarica un backup (anche su un altro PC o sul telefono).
+- PC e telefono non si sincronizzano da soli: ognuno ha i suoi dati.
+  Per spostarli si usa Backup su uno e Ripristina sull'altro.
+
+
+7) AGGIORNARE L'APP IN FUTURO
+- Se ti preparo una nuova versione di index.html, su GitHub apri il
+  repository > "Add file" > "Upload files", trascina il nuovo index.html
+  > "Commit changes". Dopo 1-2 minuti l'app si aggiorna da sola
+  (chiudila e riaprila). I dati di Marzia non si toccano.
